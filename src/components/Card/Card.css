@@ -1,0 +1,69 @@
+.product-grid {
+  align-items: start;
+}
+.product-grid .Card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  height: auto;
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  justify-content: flex-start;
+}
+.product-grid .Card > a:first-child {
+  display: block;
+  width: 100%;
+  height: 240px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.product-grid .Card > a:first-child img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+.product-grid .Card h2 { margin: 0; font-size: 1.1rem; }
+.product-grid .Card p {
+  flex: none;
+  margin: 0;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.product-grid .Card strong { color: var(--accent-color); }
+.product-grid .Card label { display: grid; gap: 5px; }
+.product-grid .Card button { width: 100%; min-width: 0; height: auto; }
+@media (max-width: 540px) {
+  .product-grid .Card > a:first-child { height: 220px; }
+}
+
+/* Раскладка каталога */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 22px;
+}
+.product-grid .Card {
+  flex: 0 0 calc((100% - 66px) / 4);
+}
+.product-grid .Card > a:first-child img {
+  height: 240px;
+}
+@media (max-width: 1050px) {
+  .product-grid .Card { flex-basis: calc((100% - 44px) / 3); }
+}
+@media (max-width: 800px) {
+  .product-grid .Card { flex-basis: calc((100% - 22px) / 2); }
+}
+@media (max-width: 520px) {
+  .product-grid .Card { flex-basis: 100%; }
+  .product-grid .Card > a:first-child img { height: 220px; }
+}

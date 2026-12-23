@@ -1,0 +1,93 @@
+.shop {
+  --text-dark: #1a1a1a;
+  --accent-color: #eab308; /* Более приятный, теплый горчично-золотой */
+  --accent-hover: #ca8a04;
+  --border-color: #e2e8f0;
+  --bg-light: #ffffff;
+}
+
+.shop h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem); /* Адаптивный размер шрифта */
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 32px;
+  letter-spacing: -0.02em;
+}
+
+/* Контейнеры фильтров */
+.category-filters,
+.price-filters {
+  display: flex;
+  flex-wrap: wrap; /* Чтобы кнопки переносились на мобильных экранах */
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Стили кнопок */
+.shop button {
+  padding: 10px 20px;
+  min-width: 120px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--text-dark);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.shop button:hover {
+  background-color: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.shop button:active {
+  transform: translateY(0);
+}
+
+/* Активная кнопка */
+.shop button.active {
+  background-color: var(--accent-color);
+  border-color: var(--text-dark);
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+}
+
+.shop button.active:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Поле поиска / ввода */
+.filters input {
+  width: 100%;
+  max-width: 300px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.filters input::placeholder {
+  color: #94a3b8;
+}
+
+.filters input:focus {
+  border-color: var(--text-dark);
+  box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.15);
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+}
